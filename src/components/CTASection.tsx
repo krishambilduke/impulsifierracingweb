@@ -23,14 +23,14 @@ export default function CTASection() {
             <div className="max-w-4xl mx-auto px-8 sm:px-10 lg:px-12 text-center relative z-10">
                 {/* Badge */}
                 <div className={`mb-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                    <span className="text-[#ff6b00] text-sm font-medium tracking-wider uppercase">
+                    <span className="text-[#00e5ff] text-sm font-medium tracking-wider uppercase">
                         Join Our Journey
                     </span>
                 </div>
 
                 {/* Heading */}
                 <h2 className={`text-4xl md:text-5xl lg:text-6xl font-bold text-white transition-all duration-700 delay-100 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ marginBottom: '28px' }}>
-                    Ready to <span className="text-[#ff6b00]">Join</span> the Race?
+                    Ready to <span className="text-[#00e5ff]">Join</span> the Race?
                 </h2>
 
                 {/* Description */}
@@ -43,7 +43,7 @@ export default function CTASection() {
                 <div className={`flex flex-row gap-2 justify-center items-center mb-16 transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                     <Link
                         href="/contact"
-                        className="bg-[#ff6b00] text-white font-semibold rounded-full hover:bg-[#ff8533] transition-all duration-300 text-center flex-shrink-0"
+                        className="bg-[#00e5ff] text-[#04070d] font-semibold rounded-full hover:bg-[#38bdf8] transition-all duration-300 text-center flex-shrink-0"
                         style={{ whiteSpace: 'nowrap', padding: '10px 20px', fontSize: '13px' }}
                     >
                         Get In Touch

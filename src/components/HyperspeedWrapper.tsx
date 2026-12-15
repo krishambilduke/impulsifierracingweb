@@ -68,8 +68,8 @@ export default function HyperspeedWrapper({ opacity = 0.3 }: HyperspeedWrapperPr
                         background: 0x000000,
                         shoulderLines: 0x1a1a1a,
                         brokenLines: 0x1a1a1a,
-                        leftCars: [0xff6b00, 0xff8533, 0xffa366],
-                        rightCars: [0xff6b00, 0xff8533, 0xffa366],
+                        leftCars: [0x00e5ff, 0x38bdf8, 0x7c3aed],
+                        rightCars: [0x06b6d4, 0x0ea5e9, 0xa855f7],
                         sticks: 0xff6b00
                     }
                 }}

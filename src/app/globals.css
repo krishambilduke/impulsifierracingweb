@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --accent: oklch(0.97 0.001 106.424);
-  --accent-hover: #ff8533;
+  --accent: #00e5ff;
+  --accent-hover: #38bdf8;
   --secondary: oklch(0.97 0.001 106.424);
   --muted: oklch(0.97 0.001 106.424);
 
@@ -61,8 +61,8 @@ html {
 
 body {
   overflow-x: hidden;
-  background-color: #0a0a0a !important;
-  color: #ededed;
+  background-color: #04070d !important;
+  color: #e2e8f0;
 }
 
 /* Custom scrollbar */
