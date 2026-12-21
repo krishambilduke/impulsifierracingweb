@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SideNavigation } from "./Navigation";
 import PlayButton from "./PlayButton";
 import Globe from "./Globe";
 import TextType from "./TextType";
@@ -32,12 +31,6 @@ export default function Hero() {
       ref={sectionRef}
       className="relative isolate min-h-screen flex items-center overflow-hidden bg-[#0a0a0a]"
     >
-
-      {/* Side Navigation (Desktop) */}
-      {showHeroOverlays && (
-        <SideNavigation className="absolute right-12 top-1/2 -translate-y-1/2" />
-      )}
-
       {/* Background Image/Video Placeholder */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
@@ -47,7 +40,7 @@ export default function Hero() {
           className="w-full h-full bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: `url('/hero-bg.jpg')`,
-            backgroundColor: '#0a0a0a'
+            backgroundColor: "#0a0a0a",
           }}
         />
       </div>

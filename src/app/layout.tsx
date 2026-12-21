@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+// @ts-expect-error: Next.js handles CSS side-effect imports
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import DelayedScroll from "@/components/DelayedScroll";
@@ -29,9 +30,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* Solid Navigation Background Bar */}
-        <div className="fixed top-0 left-0 right-0 h-20 bg-[#0a0a0a]/95 backdrop-blur-md border-b border-white/10 z-[9998]" />
-
         <DelayedScroll />
         <Navigation />
         <main className="pt-20">{children}</main>
@@ -39,5 +37,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-
