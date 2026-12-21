@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-// @ts-expect-error: Next.js handles CSS side-effect imports
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import DelayedScroll from "@/components/DelayedScroll";
