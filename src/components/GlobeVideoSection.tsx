@@ -51,7 +51,6 @@ export default function GlobeVideoSection() {
           {/* Right: Play Video Button centered directly on the Earth */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <Globe>
-              <PlayButton onClick={() => setIsShowcaseOpen(true)} />
             </Globe>
           </div>
         </div>
