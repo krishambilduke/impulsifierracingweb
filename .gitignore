@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw Google Drive media dump (1.94 GB, optimize selected assets into public/ instead)
+/Impulcifier Racing Gdrive/

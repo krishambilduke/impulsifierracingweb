@@ -1,124 +1,133 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 const updatePosts = [
   {
-    slug: "championship-victory-2025",
-    title: "Championship Victory: A Season to Remember",
-    excerpt: "Reflecting on our incredible journey to the 2025 championship title and the team effort that made it possible.",
-    date: "Dec 15, 2025",
-    category: "News",
-    readTime: "5 min read",
-    featured: true
-  },
-  {
-    slug: "new-car-reveal",
-    title: "Unveiling Our 2026 Challenger",
-    excerpt: "Get an exclusive first look at our latest racing machine, featuring groundbreaking aerodynamic innovations.",
-    date: "Jan 05, 2026",
-    category: "Technology",
+    slug: "baja-2026-safety-award",
+    title: "BAJA SAEINDIA 2026 aBAJA: Safety Award Winners",
+    excerpt: "Our team brought home the Safety Award (₹20,000) at Sri Sairam Engineering College, Chennai, recognizing our redundant EBS, wiring discipline, and pit safety.",
+    date: "Aug 02, 2026",
+    category: "Award",
     readTime: "4 min read",
-    featured: true
+    featured: true,
+    image: "/gallery/baja-2026-winner.jpg",
+    href: "/2026/events-and-updates",
   },
   {
-    slug: "driver-interview-alex",
-    title: "In Conversation with Alex Martinez",
-    excerpt: "Our lead driver shares insights on his racing philosophy, preparation routines, and goals for the upcoming season.",
-    date: "Jan 02, 2026",
-    category: "Interviews",
-    readTime: "8 min read",
-    featured: false
+    slug: "a19-challenger-build",
+    title: "Inside The A19 Autonomous Challenger",
+    excerpt: "Get a close look at our 2026 A19 vehicle—from tubular roll-cage fabrication and forged-carbon rear panels to steer-by-wire actuation and safety beacons.",
+    date: "Jul 24, 2026",
+    category: "Technology",
+    readTime: "5 min read",
+    featured: true,
+    image: "/gallery/a19-garage-build.jpg",
+    href: "/2026/gallery",
+  },
+  {
+    slug: "autonomous-vehicle-workshop",
+    title: "Autonomous Vehicle Workshop & Live Demo",
+    excerpt: "Sharing ROS 2 perception, path planning, and real-world autonomous systems with students on campus, capped off with a live A19 walkthrough.",
+    date: "Aug 24, 2026",
+    category: "Workshop",
+    readTime: "3 min read",
+    featured: false,
+    image: "/gallery/workshop-demo.jpg",
+    href: "/2026/events-and-updates",
   },
   {
     slug: "engineering-deep-dive",
-    title: "Engineering Excellence: Behind the Scenes",
-    excerpt: "Take a deep dive into the engineering processes that give our cars their competitive edge.",
-    date: "Dec 20, 2025",
+    title: "Software & Perception Lab Deep Dive",
+    excerpt: "Behind the scenes with the team building sensor fusion, point-cloud processing, and closed-loop waypoint tracking pipelines.",
+    date: "Feb 02, 2026",
     category: "Technology",
     readTime: "6 min read",
-    featured: false
+    featured: false,
+    image: "/gallery/lab-vision.jpg",
+    href: "/technology",
   },
   {
-    slug: "sponsor-announcement",
-    title: "Welcoming Our New Partners",
-    excerpt: "We're excited to announce new partnerships that will help drive our success in 2026.",
-    date: "Dec 10, 2025",
-    category: "News",
+    slug: "team-celebration-2026",
+    title: "Celebrating With The Full 2026 Squad",
+    excerpt: "Months of late nights in the workshop paid off at BAJA SAEINDIA 2026—meet the engineers, designers, and strategists who made A19 possible.",
+    date: "Aug 03, 2026",
+    category: "Team",
     readTime: "3 min read",
-    featured: false
+    featured: false,
+    image: "/gallery/baja-2026-lawn-team.jpg",
+    href: "/2026/team",
   },
   {
-    slug: "training-program",
-    title: "How Our Drivers Prepare for Race Day",
-    excerpt: "An inside look at the physical and mental training regimens that keep our drivers at peak performance.",
-    date: "Nov 28, 2025",
+    slug: "valedictory-moments",
+    title: "On Stage At The Valedictory Ceremony",
+    excerpt: "Highlights from receiving the Safety Award on stage in Chennai and celebrating with the team.",
+    date: "Aug 02, 2026",
     category: "Behind the Scenes",
-    readTime: "7 min read",
-    featured: false
+    readTime: "4 min read",
+    featured: false,
+    image: "/gallery/baja-2026-stage.jpg",
+    href: "/gallery",
   },
 ];
 
 export default function UpdatesPage() {
-  const featuredPosts = updatePosts.filter(post => post.featured);
-  const regularPosts = updatePosts.filter(post => !post.featured);
+  const featuredPosts = updatePosts.filter((post) => post.featured);
+  const regularPosts = updatePosts.filter((post) => !post.featured);
 
   return (
-    <div className="bg-[#0a0a0a]">
+    <div className="bg-[var(--theme-bg)]">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden bg-[#0a0a0a] border-b border-white/5">
-        {/* Background Gradient */}
+      <section className="relative min-h-[55vh] flex items-center overflow-hidden bg-[var(--theme-bg)] border-b border-white/5">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-[#ff6b00]/10 blur-3xl" />
+          <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-[rgba(var(--accent-rgb),0.1)] blur-3xl" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 py-32 relative z-10">
+        <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 py-28 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-[#ff6b00] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
+            <span className="text-[var(--accent)] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: "24px" }}>
               Latest News
             </span>
-            <h1 className="text-5xl md:text-7xl font-bold text-white" style={{ marginBottom: '32px' }}>
-              Team <span className="text-[#ff6b00]">Updates</span>
+            <h1 className="text-5xl md:text-7xl font-bold text-white" style={{ marginBottom: "32px" }}>
+              Team <span className="text-[var(--accent)]">Updates</span>
             </h1>
-            <p className="text-white/60 text-lg leading-relaxed" style={{ marginBottom: '48px' }}>
-              Stay up to date with the latest news, stories, and updates from Impulsifier Racing.
+            <p className="text-white/60 text-lg leading-relaxed">
+              Stay up to date with real milestones, build logs, and competition stories from Impulsifier Racing.
             </p>
           </div>
         </div>
       </section>
 
       {/* Featured Posts */}
-      <section className="py-32 bg-[#0a0a0a] border-b border-white/5">
+      <section className="py-20 bg-[var(--theme-bg)] border-b border-white/5">
         <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ marginBottom: '48px' }}>
-            Featured <span className="text-[#ff6b00]">Stories</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ marginBottom: "40px" }}>
+            Featured <span className="text-[var(--accent)]">Stories</span>
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             {featuredPosts.map((post) => (
               <Link
                 key={post.slug}
-                href={`/updates/${post.slug}`}
-                className="group block bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-[#ff6b00]/50 transition-all duration-300"
+                href={post.href}
+                className="group block bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-[rgba(var(--accent-rgb),0.55)] transition-all duration-300"
               >
-                <div className="aspect-video bg-[#1a1a1a] relative border-b border-white/10">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#ff6b00]/10 flex items-center justify-center">
-                        <svg className="w-8 h-8 text-[#ff6b00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                        </svg>
-                      </div>
-                      <p className="text-white/30 text-sm">Featured Image</p>
-                    </div>
-                  </div>
+                <div className="aspect-video bg-[var(--theme-card)] relative border-b border-white/10 overflow-hidden">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <div style={{ padding: '28px' }}>
-                  <div className="flex items-center gap-4" style={{ marginBottom: '16px' }}>
-                    <span className="text-[#ff6b00] text-xs font-medium uppercase tracking-wider">{post.category}</span>
+                <div style={{ padding: "28px" }}>
+                  <div className="flex items-center gap-4" style={{ marginBottom: "16px" }}>
+                    <span className="text-[var(--accent)] text-xs font-medium uppercase tracking-wider">{post.category}</span>
                     <span className="text-white/40 text-xs">{post.date}</span>
                     <span className="text-white/40 text-xs">• {post.readTime}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white group-hover:text-[#ff6b00] transition-colors" style={{ marginBottom: '12px' }}>
+                  <h3 className="text-xl font-bold text-white group-hover:text-[var(--accent)] transition-colors" style={{ marginBottom: "12px" }}>
                     {post.title}
                   </h3>
                   <p className="text-white/60 text-sm leading-relaxed">{post.excerpt}</p>
@@ -130,28 +139,40 @@ export default function UpdatesPage() {
       </section>
 
       {/* All Posts */}
-      <section className="pt-48 pb-48 bg-[#0a0a0a]" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
+      <section className="py-20 bg-[var(--theme-bg)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ marginBottom: '30px' }}>
-            All <span className="text-[#ff6b00]">Articles</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ marginBottom: "30px" }}>
+            All <span className="text-[var(--accent)]">Stories</span>
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {regularPosts.map((post) => (
               <Link
                 key={post.slug}
-                href={`/updates/${post.slug}`}
-                className="group block bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#ff6b00]/50 transition-all duration-300"
-                style={{ padding: '24px' }}
+                href={post.href}
+                className="group block bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:bg-white/10 hover:border-[rgba(var(--accent-rgb),0.55)] transition-all duration-300"
               >
-                <div className="flex items-center gap-3" style={{ marginBottom: '16px' }}>
-                  <span className="text-[#ff6b00] text-xs font-medium uppercase tracking-wider">{post.category}</span>
-                  <span className="text-white/40 text-xs">{post.date}</span>
+                <div className="relative aspect-[16/10] bg-[var(--theme-card)] overflow-hidden">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <h3 className="text-lg font-bold text-white group-hover:text-[#ff6b00] transition-colors" style={{ marginBottom: '12px' }}>
-                  {post.title}
-                </h3>
-                <p className="text-white/60 text-sm leading-relaxed line-clamp-2" style={{ marginBottom: '16px' }}>{post.excerpt}</p>
-                <div className="text-white/40 text-xs">{post.readTime}</div>
+                <div style={{ padding: "20px" }}>
+                  <div className="flex items-center gap-3" style={{ marginBottom: "10px" }}>
+                    <span className="text-[var(--accent)] text-xs font-medium uppercase tracking-wider">{post.category}</span>
+                    <span className="text-white/40 text-xs">{post.date}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-white group-hover:text-[var(--accent)] transition-colors" style={{ marginBottom: "8px" }}>
+                    {post.title}
+                  </h3>
+                  <p className="text-white/60 text-xs leading-relaxed line-clamp-3" style={{ marginBottom: "12px" }}>
+                    {post.excerpt}
+                  </p>
+                  <div className="text-white/40 text-xs">{post.readTime}</div>
+                </div>
               </Link>
             ))}
           </div>
@@ -160,4 +181,3 @@ export default function UpdatesPage() {
     </div>
   );
 }
-

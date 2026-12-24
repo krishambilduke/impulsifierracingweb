@@ -35,7 +35,7 @@ const ImpulsifierStaggeredMenu: React.FC<ImpulsifierStaggeredMenuProps> = ({ nav
                 <Logo className="w-16 h-16" />
                 <div className="flex flex-col">
                     <span className="text-white font-bold text-xl tracking-wider">IMPULSIFIER</span>
-                    <span className="text-[#ff6b00] text-xs tracking-[0.3em] uppercase">Racing</span>
+                    <span className="text-[var(--accent)] text-xs tracking-[0.3em] uppercase">Racing</span>
                 </div>
             </Link>
         );
@@ -44,7 +44,7 @@ const ImpulsifierStaggeredMenu: React.FC<ImpulsifierStaggeredMenuProps> = ({ nav
     return (
         <>
             {/* Solid Navigation Bar */}
-            <div className="fixed top-0 left-0 right-0 z-[9998] bg-[#0a0a0a]/95 backdrop-blur-md">
+            <div className="fixed top-0 left-0 right-0 z-[9998] bg-[var(--theme-bg)]/95 backdrop-blur-md">
                 <div className="max-w-[1600px] mx-auto px-8 sm:px-10 lg:px-12 xl:px-20 py-4">
                     {/* Empty container for spacing - actual content rendered by StaggeredMenu */}
                 </div>
@@ -54,15 +54,15 @@ const ImpulsifierStaggeredMenu: React.FC<ImpulsifierStaggeredMenuProps> = ({ nav
             <div className="staggered-menu-custom" suppressHydrationWarning>
                 <StaggeredMenu
                     position="right"
-                    colors={["#0a0a0a", "#1a1a1a", "#ff6b00"]}
+                    colors={["var(--theme-bg)", "#1a1a1a", "var(--accent)"]}
                     items={menuItems}
                     socialItems={socialItems}
                     displaySocials={true}
                     displayItemNumbering={true}
                     logoUrl=""
                     menuButtonColor="#ffffff"
-                    openMenuButtonColor="#ff6b00"
-                    accentColor="#ff6b00"
+                    openMenuButtonColor="var(--accent)"
+                    accentColor="var(--accent)"
                     changeMenuColorOnOpen={true}
                     isFixed={true}
                     closeOnClickAway={true}

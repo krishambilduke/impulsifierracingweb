@@ -2,12 +2,12 @@
 
 export default function TechnologyPage() {
   return (
-    <div className="bg-[#0a0a0a] min-h-screen">
+    <div className="bg-[var(--theme-bg)] min-h-screen">
       {/* Coming Soon Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background Gradient */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[#ff6b00]/10 blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-[rgba(var(--accent-rgb),0.1)] blur-3xl" />
         </div>
 
         <div className="max-w-4xl mx-auto px-8 sm:px-10 lg:px-12 text-center relative z-10">
@@ -15,7 +15,7 @@ export default function TechnologyPage() {
 
           {/* Title */}
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6" style={{ marginBottom: '48px', marginTop: '58px' }}>
-            Coming <span className="text-[#ff6b00]">Soon</span>
+            Coming <span className="text-[var(--accent)]">Soon</span>
           </h1>
 
           {/* Description */}

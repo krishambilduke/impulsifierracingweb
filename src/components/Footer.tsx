@@ -27,7 +27,7 @@ const footerLinks = {
 
 export default function Footer() {
     return (
-        <footer className="w-full bg-[#0a0a0a] border-t border-white/5">
+        <footer className="w-full bg-[var(--theme-bg)] border-t border-white/5">
             {/* Main Footer Content */}
             <div className="w-full px-8 sm:px-10 lg:px-12 xl:px-20 py-12 md:py-20">
                 <div className="max-w-[1600px] mx-auto">
@@ -39,7 +39,7 @@ export default function Footer() {
                                 <Logo className="w-10 h-10" />
                                 <div className="flex flex-col">
                                     <span className="text-white font-bold text-xl tracking-wider">IMPULSIFIER</span>
-                                    <span className="text-[#00e5ff] text-xs tracking-[0.3em] uppercase">Racing</span>
+                                    <span className="text-[var(--accent)] text-xs tracking-[0.3em] uppercase">Racing</span>
                                 </div>
                             </Link>
                             <p className="text-white/60 text-sm max-w-sm mx-auto md:mx-0" style={{ lineHeight: '2.0', marginBottom: '48px' }}>
@@ -53,11 +53,11 @@ export default function Footer() {
                                     <input
                                         type="email"
                                         placeholder="Enter your email"
-                                        className="flex-1 bg-white/5 border border-white/10 rounded-lg text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#00e5ff]/50 transition-colors"
+                                        className="flex-1 bg-white/5 border border-white/10 rounded-lg text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[rgba(var(--accent-rgb),0.5)] transition-colors"
                                         style={{ padding: '12px 16px' }}
                                     />
                                     <button
-                                        className="bg-[#00e5ff] text-[#04070d] font-medium rounded-lg hover:bg-[#38bdf8] transition-colors flex-shrink-0"
+                                        className="bg-[var(--accent)] text-[var(--theme-contrast)] font-medium rounded-lg hover:bg-[var(--accent-hover)] transition-colors flex-shrink-0"
                                         style={{ padding: '12px 24px', fontSize: '14px', whiteSpace: 'nowrap' }}
                                     >
                                         Subscribe
@@ -74,7 +74,7 @@ export default function Footer() {
                                     <li key={link.name}>
                                         <Link
                                             href={link.href}
-                                            className="text-white/60 hover:text-[#00e5ff] transition-colors text-sm"
+                                            className="text-white/60 hover:text-[var(--accent)] transition-colors text-sm"
                                         >
                                             {link.name}
                                         </Link>
@@ -91,7 +91,7 @@ export default function Footer() {
                                     <li key={link.name}>
                                         <Link
                                             href={link.href}
-                                            className="text-white/60 hover:text-[#00e5ff] transition-colors text-sm"
+                                            className="text-white/60 hover:text-[var(--accent)] transition-colors text-sm"
                                         >
                                             {link.name}
                                         </Link>
@@ -108,7 +108,7 @@ export default function Footer() {
                                     <li key={link.name}>
                                         <Link
                                             href={link.href}
-                                            className="text-white/60 hover:text-[#00e5ff] transition-colors text-sm"
+                                            className="text-white/60 hover:text-[var(--accent)] transition-colors text-sm"
                                         >
                                             {link.name}
                                         </Link>
@@ -127,7 +127,7 @@ export default function Footer() {
                                             href={link.href}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-white/60 hover:text-[#00e5ff] transition-colors text-sm"
+                                            className="text-white/60 hover:text-[var(--accent)] transition-colors text-sm"
                                         >
                                             {link.name}
                                         </a>
@@ -138,7 +138,7 @@ export default function Footer() {
                             {/* Contact */}
                             <div className="mt-6 md:mt-8">
                                 <p className="text-white/40 text-xs uppercase tracking-wider mb-2 md:mb-3">Contact</p>
-                                <a href="mailto:hello@impulsifier.com" className="text-white/60 hover:text-[#00e5ff] transition-colors text-sm block">
+                                <a href="mailto:hello@impulsifier.com" className="text-white/60 hover:text-[var(--accent)] transition-colors text-sm block">
                                     hello@impulsifier.com
                                 </a>
                             </div>

@@ -26,19 +26,19 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a]">
+    <div className="min-h-screen bg-[var(--theme-bg)]">
       {/* Hero Section */}
-      <section className="relative py-16 pt-48 bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a] to-[#0a0a0a]">
+      <section className="relative py-16 pt-48 bg-gradient-to-b from-[var(--theme-bg)] via-[var(--theme-bg)] to-[var(--theme-bg)]">
         {/* Background Gradient */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-[#ff6b00]/10 blur-3xl" />
+          <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-[rgba(var(--accent-rgb),0.1)] blur-3xl" />
         </div>
 
         <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 relative z-10">
           <div className="max-w-3xl">
 
             <h1 className="text-5xl md:text-7xl font-bold text-white" style={{ marginBottom: '32px', marginTop: '48px' }}>
-              About <span className="text-[#ff6b00]">Impulsifier</span>
+              About <span className="text-[var(--accent)]">Impulsifier</span>
             </h1>
             <p className="text-white/60 text-lg leading-relaxed" style={{ marginBottom: '48px' }}>
                Impulsifier Racing is more than a team—it’s a family united by passion for speed, precision engineering, and the relentless pursuit of racing excellence.
@@ -48,15 +48,15 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section ref={sectionRef} className="py-20 bg-[#0a0a0a]">
+      <section ref={sectionRef} className="py-20 bg-[var(--theme-bg)]">
         <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              <span className="text-[#ff6b00] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
+              <span className="text-[var(--accent)] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
                 Our Journey
               </span>
               <h2 className="text-4xl md:text-5xl font-bold text-white" style={{ marginBottom: '32px' }}>
-                The Journey That Defines Our <span className="text-[#ff6b00]">Speed</span>
+                The Journey That Defines Our <span className="text-[var(--accent)]">Speed</span>
               </h2>
               <div className="text-white/60 leading-relaxed" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                 <p>
@@ -80,7 +80,7 @@ export default function AboutPage() {
                 { number: "10", label: "Championships" }
               ].map((stat, index) => (
                 <div key={index} className="bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm hover:bg-white/10 transition-all duration-300" style={{ padding: '32px 24px' }}>
-                  <div className="text-4xl font-bold text-[#ff6b00]" style={{ marginBottom: '12px' }}>{stat.number}</div>
+                  <div className="text-4xl font-bold text-[var(--accent)]" style={{ marginBottom: '12px' }}>{stat.number}</div>
                   <div className="text-white/60 text-sm uppercase tracking-wider">{stat.label}</div>
                 </div>
               ))}
@@ -90,20 +90,20 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-[#0a0a0a]">
+      <section className="py-20 bg-[var(--theme-bg)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <span className="text-[#ff6b00] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
+            <span className="text-[var(--accent)] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
               Our Purpose
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-white" style={{ marginBottom: '48px' }}>
-              Mission & <span className="text-[#ff6b00]">Vision</span>
+              Mission & <span className="text-[var(--accent)]">Vision</span>
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="group bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300" style={{ padding: '48px 40px' }}>
-              <div className="w-16 h-16 rounded-2xl bg-[#ff6b00]/10 flex items-center justify-center text-[#ff6b00] group-hover:scale-110 transition-transform duration-300" style={{ marginBottom: '32px' }}>
+              <div className="w-16 h-16 rounded-2xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center text-[var(--accent)] group-hover:scale-110 transition-transform duration-300" style={{ marginBottom: '32px' }}>
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -116,7 +116,7 @@ export default function AboutPage() {
             </div>
 
             <div className="group bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all duration-300" style={{ padding: '48px 40px' }}>
-              <div className="w-16 h-16 rounded-2xl bg-[#ff6b00]/10 flex items-center justify-center text-[#ff6b00] group-hover:scale-110 transition-transform duration-300" style={{ marginBottom: '32px' }}>
+              <div className="w-16 h-16 rounded-2xl bg-[rgba(var(--accent-rgb),0.1)] flex items-center justify-center text-[var(--accent)] group-hover:scale-110 transition-transform duration-300" style={{ marginBottom: '32px' }}>
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -133,14 +133,14 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-20 bg-[#0a0a0a]">
+      <section className="py-20 bg-[var(--theme-bg)]">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
-            <span className="text-[#ff6b00] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px', marginTop: 'px' }}>
+            <span className="text-[var(--accent)] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px', marginTop: 'px' }}>
               What Drives Us
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-white" style={{ marginBottom: '48px' }}>
-              Our Core <span className="text-[#ff6b00]">Values</span>
+              Our Core <span className="text-[var(--accent)]">Values</span>
             </h2>
           </div>
 
@@ -180,17 +180,17 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-[#0a0a0a]">
+      <section className="py-16 bg-[var(--theme-bg)]">
         <div className="max-w-4xl mx-auto px-8 sm:px-10 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ marginBottom: '24px' }}>
-            Want to be part of our <span className="text-[#ff6b00]">story</span>?
+            Want to be part of our <span className="text-[var(--accent)]">story</span>?
           </h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto" style={{ marginBottom: '32px' }}>
             Whether you're a potential sponsor, aspiring team member, or racing enthusiast, we'd love to hear from you.
           </p>
           <Link
             href="/contact"
-            className="inline-block bg-[#ff6b00] text-white font-semibold rounded-full hover:bg-[#ff8533] transition-all duration-300"
+            className="inline-block bg-[var(--accent)] text-white font-semibold rounded-full hover:bg-[var(--accent-hover)] transition-all duration-300"
             style={{ padding: '14px 32px', fontSize: '16px' }}
           >
             Get In Touch

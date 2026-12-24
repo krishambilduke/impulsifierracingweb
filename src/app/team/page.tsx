@@ -113,21 +113,21 @@ export default function TeamPage() {
   }, []);
 
   return (
-    <div className="bg-[#0a0a0a]">
+    <div className="bg-[var(--theme-bg)]">
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden bg-[#0a0a0a] border-b border-white/5">
+      <section className="relative min-h-[60vh] flex items-center overflow-hidden bg-[var(--theme-bg)] border-b border-white/5">
         {/* Background Gradient */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-[#ff6b00]/10 blur-3xl" />
+          <div className="absolute top-0 right-0 w-[800px] h-[800px] rounded-full bg-[rgba(var(--accent-rgb),0.1)] blur-3xl" />
         </div>
 
         <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 py-32 relative z-10">
           <div className="max-w-3xl">
-            <span className="text-[#ff6b00] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
+            <span className="text-[var(--accent)] text-sm font-medium tracking-wider uppercase block" style={{ marginBottom: '24px' }}>
               The People Behind the Speed
             </span>
             <h1 className="text-5xl md:text-7xl font-bold text-white" style={{ marginBottom: '32px' }}>
-              Our <span className="text-[#ff6b00]">Team</span>
+              Our <span className="text-[var(--accent)]">Team</span>
             </h1>
             <p className="text-white/60 text-lg leading-relaxed" style={{ marginBottom: '48px' }}>
               Meet the passionate individuals who make Impulsifier Racing a force to be reckoned with on every track.
@@ -137,7 +137,7 @@ export default function TeamPage() {
       </section>
 
       {/* Team Grid */}
-      <section ref={sectionRef} className="py-32 bg-[#0a0a0a] ">
+      <section ref={sectionRef} className="py-32 bg-[var(--theme-bg)] ">
         <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {teamMembers.map((member, index) => (
@@ -169,7 +169,7 @@ export default function TeamPage() {
                 {/* Info */}
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/90 to-transparent" style={{ padding: '24px 20px' }}>
                   <h3 className="text-lg font-bold text-white" style={{ marginBottom: '4px', lineHeight: '1.3' }}>{member.name}</h3>
-                  <p className="text-[#ff6b00] text-xs font-medium uppercase tracking-wider" style={{ lineHeight: '1.4' }}>{member.role}</p>
+                  <p className="text-[var(--accent)] text-xs font-medium uppercase tracking-wider" style={{ lineHeight: '1.4' }}>{member.role}</p>
                 </div>
               </div>
             ))}

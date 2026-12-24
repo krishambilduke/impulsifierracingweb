@@ -38,6 +38,16 @@
   z-index: 9998;
 }
 
+.staggered-menu-wrapper:not([data-open="true"]) .staggered-menu-panel,
+.staggered-menu-wrapper:not([data-open="true"]) .sm-prelayers {
+  transform: translateX(100%);
+}
+
+.staggered-menu-wrapper[data-position="left"]:not([data-open="true"]) .staggered-menu-panel,
+.staggered-menu-wrapper[data-position="left"]:not([data-open="true"]) .sm-prelayers {
+  transform: translateX(-100%);
+}
+
 .sm-toggle {
   z-index: 10001;
 }
