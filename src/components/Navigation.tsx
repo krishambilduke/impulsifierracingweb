@@ -35,7 +35,7 @@ export default function Navigation() {
     setIsOpen(false);
   }, [pathname]);
 
-  // Close on Escape key & lock background scroll when open
+  // Close on Escape key & lock background scroll when open (mobile-safe)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
@@ -43,13 +43,16 @@ export default function Navigation() {
 
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     } else {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
 
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
@@ -61,41 +64,49 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Top Navbar */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-20 bg-[var(--theme-bg)]/85 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto h-full px-6 sm:px-10 lg:px-12 flex items-center justify-between">
+      {/* Top Navbar (solid fallback + blur when supported, safe-area aware) */}
+      <header
+        className="nav-header-bar fixed top-0 left-0 right-0 z-50 border-b border-white/10"
+        style={{
+          paddingTop: "env(safe-area-inset-top, 0px)",
+          height: "calc(5rem + env(safe-area-inset-top, 0px))",
+        }}
+      >
+        <div className="max-w-7xl mx-auto h-20 px-4 sm:px-10 lg:px-12 flex items-center justify-between gap-2">
           {/* Top-Left: Club Logo + Brand Name */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0"
           >
             <Image
               src="/logo.jpeg"
               alt="Impulsifier Racing"
               width={40}
               height={40}
-              className="w-10 h-10 object-contain flex-shrink-0"
+              className="w-9 h-9 sm:w-10 sm:h-10 object-contain flex-shrink-0"
               priority
             />
-            <div className="flex flex-col leading-none">
-              <span className="text-white font-bold tracking-wider text-base sm:text-lg uppercase">
+            <div className="flex flex-col leading-none min-w-0">
+              <span className="text-white font-bold tracking-wider text-sm sm:text-lg uppercase truncate">
                 Impulsifier
               </span>
-              <span className="text-[var(--accent)] font-mono text-[10px] tracking-[0.28em] uppercase mt-0.5">
+              <span className="text-[var(--accent)] font-mono text-[9px] sm:text-[10px] tracking-[0.26em] uppercase mt-0.5">
                 Racing
               </span>
             </div>
           </Link>
 
           {/* Top-Right: Theme Switcher + MENU Trigger Button */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
             <ThemeSwitcher />
             <button
               type="button"
               onClick={() => setIsOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={isOpen}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--theme-card)] border border-white/20 hover:border-[var(--accent)] text-white text-xs font-mono font-semibold tracking-[0.2em] uppercase transition-all duration-200 cursor-pointer"
+              aria-controls="mobile-nav-drawer"
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-full bg-[var(--theme-card)] border border-white/20 hover:border-[var(--accent)] text-white text-xs font-mono font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase transition-all duration-200 cursor-pointer"
+              style={{ touchAction: "manipulation", minHeight: "36px" }}
             >
               <span>Menu</span>
               <Menu className="w-4 h-4 text-[var(--accent)]" />
@@ -104,28 +115,48 @@ export default function Navigation() {
         </div>
       </header>
 
-      {/* Backdrop Overlay */}
+      {/* Backdrop Overlay — inline opacity/visibility/pointerEvents for Android 9 & older iOS */}
       <div
         onClick={() => setIsOpen(false)}
         aria-hidden="true"
-        className={`fixed inset-0 z-50 bg-black/75 backdrop-blur-sm transition-opacity duration-300 ${
-          isOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
+        className="fixed top-0 right-0 bottom-0 left-0 z-[9990]"
+        style={{
+          backgroundColor: "rgba(0, 0, 0, 0.78)",
+          opacity: isOpen ? 1 : 0,
+          visibility: isOpen ? "visible" : "hidden",
+          pointerEvents: isOpen ? "auto" : "none",
+          transition: "opacity 280ms ease, visibility 280ms ease",
+          backdropFilter: isOpen ? "blur(4px)" : "none",
+          WebkitBackdropFilter: isOpen ? "blur(4px)" : "none",
+        }}
       />
 
-      {/* Slide-Over Quick Navigation Drawer */}
+      {/* Slide-Over Quick Navigation Drawer — explicit transform + WebkitTransform + visibility
+          so Android 9 / older Chrome & iOS Safari never ignore Tailwind v4's standalone `translate:` */}
       <aside
+        id="mobile-nav-drawer"
         role="dialog"
         aria-modal="true"
         aria-label="Quick navigation"
-        className={`fixed top-0 right-0 bottom-0 z-50 w-full max-w-[380px] bg-[var(--theme-surface)] border-l border-[rgba(var(--accent-rgb),0.3)] shadow-[-20px_0_60px_rgba(0,0,0,0.85)] flex flex-col transition-transform duration-300 ease-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        aria-hidden={!isOpen}
+        tabIndex={-1}
+        className="fixed top-0 right-0 bottom-0 z-[9995] w-full max-w-[380px] border-l border-[rgba(var(--accent-rgb),0.3)] flex flex-col"
+        style={{
+          backgroundColor: "var(--theme-surface)",
+          boxShadow: "-20px 0 60px rgba(0, 0, 0, 0.85)",
+          transform: isOpen ? "translate3d(0, 0, 0)" : "translate3d(100%, 0, 0)",
+          WebkitTransform: isOpen ? "translate3d(0, 0, 0)" : "translate3d(100%, 0, 0)",
+          visibility: isOpen ? "visible" : "hidden",
+          pointerEvents: isOpen ? "auto" : "none",
+          transition: "transform 300ms ease-out, -webkit-transform 300ms ease-out, visibility 300ms ease-out",
+          paddingTop: "env(safe-area-inset-top, 0px)",
+          paddingBottom: "env(safe-area-inset-bottom, 0px)",
+          height: "100%",
+          maxWidth: "min(380px, 100%)",
+        }}
       >
         {/* Drawer Header */}
-        <div className="px-6 py-5 border-b border-white/10 flex items-start justify-between">
+        <div className="px-5 sm:px-6 py-5 border-b border-white/10 flex items-start justify-between gap-3">
           <div>
             <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-[var(--accent-hover)] mb-1">
               Quick Navigation
@@ -138,14 +169,18 @@ export default function Navigation() {
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close navigation menu"
-            className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer flex-shrink-0"
+            style={{ touchAction: "manipulation" }}
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-7">
+        <div
+          className="flex-1 overflow-y-auto px-5 sm:px-6 py-6 space-y-7"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
           {/* 2026 SEASON */}
           <div>
             <div className="flex items-center justify-between mb-3">
@@ -169,16 +204,16 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-lg border text-sm font-medium transition-all duration-200 group ${
+                    className={`flex items-center justify-between px-4 py-3 rounded-lg border text-sm font-medium transition-colors duration-200 group ${
                       active
                         ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--theme-contrast)] shadow-[0_0_20px_rgba(var(--accent-rgb),0.35)]"
-                        : "bg-[var(--theme-card)]/80 border-white/10 text-white/80 hover:border-[rgba(var(--accent-rgb),0.6)] hover:text-white"
+                        : "bg-[var(--theme-card)] border-white/10 text-white/80 hover:border-[rgba(var(--accent-rgb),0.6)] hover:text-white"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                        active ? "text-white" : "text-[var(--accent-hover)]"
+                      className={`w-4 h-4 ${
+                        active ? "text-[var(--theme-contrast)]" : "text-[var(--accent-hover)]"
                       }`}
                     />
                   </Link>
@@ -210,16 +245,16 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-lg border text-sm font-medium transition-all duration-200 group ${
+                    className={`flex items-center justify-between px-4 py-3 rounded-lg border text-sm font-medium transition-colors duration-200 group ${
                       active
                         ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--theme-contrast)] shadow-[0_0_20px_rgba(var(--accent-rgb),0.35)]"
-                        : "bg-[var(--theme-card)]/80 border-white/10 text-white/80 hover:border-[rgba(var(--accent-rgb),0.6)] hover:text-white"
+                        : "bg-[var(--theme-card)] border-white/10 text-white/80 hover:border-[rgba(var(--accent-rgb),0.6)] hover:text-white"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                        active ? "text-white" : "text-[var(--accent-hover)]"
+                      className={`w-4 h-4 ${
+                        active ? "text-[var(--theme-contrast)]" : "text-[var(--accent-hover)]"
                       }`}
                     />
                   </Link>
@@ -241,10 +276,10 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`px-4 py-2.5 rounded-lg border text-sm font-medium text-center transition-all duration-200 ${
+                    className={`px-4 py-2.5 rounded-lg border text-sm font-medium text-center transition-colors duration-200 ${
                       active
                         ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--theme-contrast)] shadow-[0_0_16px_rgba(var(--accent-rgb),0.3)]"
-                        : "bg-[var(--theme-card)]/80 border-white/10 text-white/80 hover:border-[rgba(var(--accent-rgb),0.6)] hover:text-white"
+                        : "bg-[var(--theme-card)] border-white/10 text-white/80 hover:border-[rgba(var(--accent-rgb),0.6)] hover:text-white"
                     }`}
                   >
                     {item.label}
@@ -256,7 +291,7 @@ export default function Navigation() {
         </div>
 
         {/* Drawer Footer CTA */}
-        <div className="p-6 border-t border-white/10">
+        <div className="p-5 sm:p-6 border-t border-white/10">
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}

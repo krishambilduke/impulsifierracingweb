@@ -16,7 +16,6 @@ export default function Hero() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // Hide the floating hero UI once the hero is mostly scrolled past.
         setShowHeroOverlays((entry.intersectionRatio ?? 0) > 0.6);
       },
       { threshold: [0, 0.25, 0.5, 0.75, 1] }
@@ -29,13 +28,12 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate min-h-screen flex items-center overflow-hidden bg-[var(--theme-bg)]"
+      className="relative isolate min-h-screen flex flex-col lg:flex-row justify-center lg:items-center overflow-hidden bg-[var(--theme-bg)]"
     >
-      {/* Background Image/Video Placeholder */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50 z-10" />
-        {/* Placeholder for background - replace with actual image/video */}
         <div
           className="w-full h-full bg-cover bg-center bg-no-repeat"
           style={{
@@ -46,10 +44,9 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 py-32">
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 pt-16 pb-8 lg:py-32 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
         <div className="max-w-2xl">
-          {/* Main Heading with TextType Animation */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
             <span className="block">Race beyond</span>
             <span className="block">the limits of</span>
             <TextType
@@ -68,18 +65,22 @@ export default function Hero() {
           </h1>
         </div>
 
-        {/* Play Video Button */}
-        <div className="absolute right-12 lg:right-24 top-1/2 -translate-y-1/2 hidden md:block">
+        {/* Globe Decoration — centered under heading on mobile, beside it on desktop */}
+        {showHeroOverlays && (
+          <div className="hidden sm:flex justify-center lg:justify-end flex-shrink-0">
+            <Globe />
+          </div>
+        )}
+
+        {/* Play Video Button (hidden while PlayButton returns null) */}
+        <div className="hidden md:block lg:absolute lg:right-24 lg:top-1/2 lg:-translate-y-1/2">
           <PlayButton onClick={() => setIsVideoPlaying(true)} />
         </div>
       </div>
 
-      {/* Globe Decoration */}
-      {showHeroOverlays && <Globe />}
-
       {/* Scroll Indicator */}
       {showHeroOverlays && (
-        <div className="absolute bottom-8 left-6 lg:left-12 flex items-center gap-3 z-20">
+        <div className="hidden sm:flex absolute bottom-8 left-6 lg:left-12 items-center gap-3 z-20">
           <div className="w-px h-16 bg-gradient-to-b from-transparent via-[var(--accent)] to-transparent" />
           <span className="text-white/50 text-sm tracking-widest uppercase rotate-90 origin-left translate-x-4">
             Scroll
@@ -89,7 +90,7 @@ export default function Hero() {
 
       {/* Stats */}
       {showHeroOverlays && (
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex items-center gap-12 z-20">
+        <div className="relative lg:absolute lg:bottom-8 lg:left-1/2 lg:-translate-x-1/2 flex flex-wrap justify-center items-center gap-8 sm:gap-12 px-5 pb-10 lg:p-0 z-20">
           <Stat number="25+" label="Race Victories" />
           <Stat number="150+" label="Team Members" />
           <Stat number="10" label="Years of Excellence" />
@@ -111,7 +112,6 @@ export default function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            {/* Video placeholder - replace with actual video embed */}
             <div className="w-full h-full flex items-center justify-center text-white/50">
               <p>Video Player Placeholder</p>
             </div>
@@ -125,8 +125,8 @@ export default function Hero() {
 function Stat({ number, label }: { number: string; label: string }) {
   return (
     <div className="text-center">
-      <div className="text-3xl font-bold text-[var(--accent)]">{number}</div>
-      <div className="text-sm text-white/50">{label}</div>
+      <div className="text-2xl sm:text-3xl font-bold text-[var(--accent)]">{number}</div>
+      <div className="text-xs sm:text-sm text-white/50">{label}</div>
     </div>
   );
 }

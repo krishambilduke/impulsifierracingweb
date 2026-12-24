@@ -6,13 +6,19 @@ import { THEMES } from "@/lib/themes";
 import { useTheme } from "./ThemeProvider";
 
 export default function ThemeSwitcher() {
-  const { themeId, theme, autoCycleOnRefresh, setTheme, cycleTheme, setAutoCycleOnRefresh } =
-    useTheme();
+  const {
+    themeId,
+    theme,
+    autoCycleOnRefresh,
+    setTheme,
+    cycleTheme,
+    setAutoCycleOnRefresh,
+  } = useTheme();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onPointerDown = (e: MouseEvent) => {
+    const onOutside = (e: MouseEvent | TouchEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
@@ -21,11 +27,13 @@ export default function ThemeSwitcher() {
       if (e.key === "Escape") setOpen(false);
     };
     if (open) {
-      document.addEventListener("mousedown", onPointerDown);
+      document.addEventListener("mousedown", onOutside);
+      document.addEventListener("touchstart", onOutside, { passive: true });
       window.addEventListener("keydown", onKeyDown);
     }
     return () => {
-      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("touchstart", onOutside);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -37,10 +45,11 @@ export default function ThemeSwitcher() {
         onClick={() => setOpen((v) => !v)}
         aria-label="Change color theme"
         aria-expanded={open}
-        className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-full bg-[var(--theme-card)] border border-white/20 hover:border-[var(--accent)] text-white text-xs font-mono font-semibold tracking-[0.16em] uppercase transition-all duration-200 cursor-pointer"
+        className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full bg-[var(--theme-card)] border border-white/20 hover:border-[var(--accent)] text-white text-xs font-mono font-semibold tracking-[0.16em] uppercase transition-colors duration-200 cursor-pointer"
+        style={{ touchAction: "manipulation", minHeight: "36px" }}
       >
         <span
-          className="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-200"
+          className="w-2.5 h-2.5 rounded-full flex-shrink-0"
           style={{
             backgroundColor: theme.accent,
             boxShadow: `0 0 10px ${theme.accent}`,
@@ -54,7 +63,12 @@ export default function ThemeSwitcher() {
         <div
           role="menu"
           aria-label="Select theme"
-          className="absolute right-0 mt-2.5 w-64 rounded-2xl bg-[var(--theme-surface)] border border-[rgba(var(--accent-rgb),0.35)] shadow-[0_18px_50px_rgba(0,0,0,0.8)] p-3 z-[60] backdrop-blur-md"
+          className="absolute right-0 mt-2.5 w-64 rounded-2xl border border-[rgba(var(--accent-rgb),0.35)] p-3 z-[9999]"
+          style={{
+            backgroundColor: "var(--theme-surface)",
+            boxShadow: "0 18px 50px rgba(0, 0, 0, 0.85)",
+            maxWidth: "calc(100vw - 2rem)",
+          }}
         >
           <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-white/10">
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
@@ -65,6 +79,7 @@ export default function ThemeSwitcher() {
               onClick={cycleTheme}
               title="Next theme"
               className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[var(--accent-hover)] hover:text-[var(--accent)] cursor-pointer"
+              style={{ touchAction: "manipulation" }}
             >
               <RefreshCw className="w-3 h-3" />
               Next
@@ -81,11 +96,12 @@ export default function ThemeSwitcher() {
                   role="menuitemradio"
                   aria-checked={active}
                   onClick={() => setTheme(item.id)}
-                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium transition-all cursor-pointer border ${
+                  className={`w-full flex items-center justify-between px-2.5 py-2.5 rounded-xl text-left text-xs font-medium transition-colors cursor-pointer border ${
                     active
                       ? "bg-[rgba(var(--accent-rgb),0.14)] border-[rgba(var(--accent-rgb),0.55)] text-white"
                       : "bg-transparent border-transparent text-white/75 hover:bg-white/5 hover:text-white"
                   }`}
+                  style={{ touchAction: "manipulation" }}
                 >
                   <span className="flex items-center gap-2.5">
                     <span
@@ -106,22 +122,32 @@ export default function ThemeSwitcher() {
             <button
               type="button"
               onClick={() => setAutoCycleOnRefresh(!autoCycleOnRefresh)}
-              className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between px-2 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              style={{ touchAction: "manipulation" }}
             >
               <span className="text-[11px] text-white/75">Cycle on refresh</span>
               <span
-                className={`relative w-8 h-4.5 rounded-full transition-colors border ${
-                  autoCycleOnRefresh
-                    ? "bg-[var(--accent)] border-[var(--accent)]"
-                    : "bg-white/10 border-white/20"
-                }`}
+                className="relative rounded-full border flex-shrink-0"
+                style={{
+                  width: "34px",
+                  height: "18px",
+                  backgroundColor: autoCycleOnRefresh ? "var(--accent)" : "rgba(255,255,255,0.12)",
+                  borderColor: autoCycleOnRefresh ? "var(--accent)" : "rgba(255,255,255,0.22)",
+                  transition: "background-color 200ms ease, border-color 200ms ease",
+                }}
               >
                 <span
-                  className={`absolute top-0.5 w-3 h-3 rounded-full transition-transform ${
-                    autoCycleOnRefresh
-                      ? "translate-x-4 bg-[var(--theme-contrast)]"
-                      : "translate-x-0.5 bg-white/70"
-                  }`}
+                  className="absolute rounded-full"
+                  style={{
+                    top: "2px",
+                    left: "2px",
+                    width: "12px",
+                    height: "12px",
+                    backgroundColor: autoCycleOnRefresh ? "var(--theme-contrast)" : "rgba(255,255,255,0.75)",
+                    transform: autoCycleOnRefresh ? "translate3d(16px, 0, 0)" : "translate3d(0, 0, 0)",
+                    WebkitTransform: autoCycleOnRefresh ? "translate3d(16px, 0, 0)" : "translate3d(0, 0, 0)",
+                    transition: "transform 200ms ease, -webkit-transform 200ms ease",
+                  }}
                 />
               </span>
             </button>

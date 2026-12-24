@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     "Experience the thrill of high-performance racing with Impulsifier Racing. Join us on the track and witness speed, precision, and passion.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#08080a",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -39,7 +46,9 @@ export default function RootLayout({
         <ThemeProvider>
           <DelayedScroll />
           <Navigation />
-          <main className="pt-20">{children}</main>
+          <main style={{ paddingTop: "calc(5rem + env(safe-area-inset-top, 0px))" }}>
+            {children}
+          </main>
         </ThemeProvider>
       </body>
     </html>

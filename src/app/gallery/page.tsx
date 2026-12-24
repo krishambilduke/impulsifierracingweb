@@ -47,17 +47,17 @@ export default function GalleryPage() {
 
       {/* Gallery Grid */}
       <section className="py-16 bg-[var(--theme-bg)]">
-        <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[250px]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-10 lg:px-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 auto-rows-[240px] sm:auto-rows-[250px]">
             {galleryItems.map((item) => (
               <div
                 key={item.id}
                 onClick={() => setSelectedId(item.id)}
                 className={`group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 cursor-pointer hover:border-[rgba(var(--accent-rgb),0.55)] transition-all duration-500 ${
                   item.size === "large"
-                    ? "col-span-2 row-span-2"
+                    ? "sm:col-span-2 sm:row-span-2"
                     : item.size === "medium"
-                      ? "col-span-2"
+                      ? "sm:col-span-2"
                       : ""
                 }`}
               >
